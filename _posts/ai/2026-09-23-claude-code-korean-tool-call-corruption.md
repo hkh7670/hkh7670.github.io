@@ -2,7 +2,7 @@
 title: Claude Code 도구 호출에서 한글이 깨지는 이유와 우회 방법
 author: hkh7670
 date: 2026-09-23 00:00:00 +0900
-categories: [etc]
+categories: [AI]
 tags: [Claude Code, Unicode, 한글]
 ---
 
