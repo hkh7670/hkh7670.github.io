@@ -163,6 +163,43 @@ opencode
 
 agent와 command로는 읽기 전용 코드 리뷰를 만들었다. 일부러 결함을 넣은 Spring Boot 프로젝트에서 `/code-review`를 실행해 보니, 넣어 둔 결함을 모두 찾았고 파일은 수정하지 않았다. 실행 시간은 49초에서 4분 20초 정도로 차이가 있었다.
 
+### 6. 최종 opencode.json
+
+앞에서 나눠 설명한 설정을 모두 합친 `~/.config/opencode/opencode.json`의 전체 내용이다.
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/qwen4:64k",
+  "instructions": [
+    "~/.config/opencode/rules/common/*.md",
+    "~/.config/opencode/rules/java/*.md"
+  ],
+  "providers": {
+    "ollama": {
+      "models": {
+        "qwen4:64k": {
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          },
+          "body": {
+            "temperature": 0.3
+          }
+        }
+      }
+    }
+  },
+  "compaction": {
+    "auto": true
+  }
+}
+```
+
+앞에서 다루지 않은 `body.temperature`는 답변의 무작위성을 조절하는 값이다. qwen4의 기본값은 1인데, 한국어 답변에 한자가 섞이는 것을 줄이기 위해 0.3으로 낮췄다. `rules/`를 만들지 않았다면 `instructions`는 빼도 된다.
+
+파일을 수정한 뒤에는 `opencode reload`로 반영한다.
+
 ### 성능 측정
 
 | 항목 | 결과 |
