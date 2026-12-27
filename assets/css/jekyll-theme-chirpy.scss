@@ -1,6 +1,11 @@
 ---
 ---
 
+@use 'abstracts/variables' with (
+  $font-family-base: ('IBM Plex Sans KR', sans-serif),
+  $font-family-heading: ('IBM Plex Sans KR', sans-serif)
+);
+
 @use 'main
 {%- if jekyll.environment == "production" -%}
   .bundle
@@ -44,82 +49,9 @@
   font-display: swap;
 }
 
-/* Pretendard */
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Thin.woff2')
-    format('woff2');
-  font-weight: 100;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraLight.woff2')
-    format('woff2');
-  font-weight: 200;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Light.woff2')
-    format('woff2');
-  font-weight: 300;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2')
-    format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2')
-    format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2')
-    format('woff2');
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2')
-    format('woff2');
-  font-weight: 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraBold.woff2')
-    format('woff2');
-  font-weight: 800;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Black.woff2')
-    format('woff2');
-  font-weight: 900;
-  font-display: swap;
-}
-
 /* Chirpy의 기본 변수 덮어쓰기 */
-$font-family-base: 'Pretendard', sans-serif;
-$font-family-heading: 'Pretendard', sans-serif;
+$font-family-base: 'IBM Plex Sans KR', sans-serif;
+$font-family-heading: 'IBM Plex Sans KR', sans-serif;
 $markdown-font-family-base: 'MonoplexKrNerd', monospace;
 
 /* 본문 폰트 적용 */
@@ -135,6 +67,15 @@ h4,
 h5,
 h6 {
   font-family: $font-family-heading;
+}
+
+/* 테마에 다른 폰트가 고정된 영역 */
+#topbar-title,
+.pagination,
+#archives .date.day,
+.tag span,
+kbd {
+  font-family: $font-family-base;
 }
 
 /* 코드 블록 폰트 적용 */
